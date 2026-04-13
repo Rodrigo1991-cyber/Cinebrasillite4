@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBrasil Lite</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #cc0000;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #ff3333;
+            font-size: 1.2rem;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .grade-filmes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* O Card do Filme */
+        .card {
+            background-color: #111;
+            border-radius: 12px;
+            width: 220px;
+            padding: 12px;
+            border: 1px solid #222;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff0000;
+        }
+
+        /* Container que alterna entre Imagem e Vídeo */
+        .media-box {
+            width: 100%;
+            height: 300px;
+            background-color: #050505;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .capa-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-iframe {
+            display: none; /* Começa escondido */
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .titulo {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .btn-assistir {
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-assistir:hover {
+            background-color: #b30000;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #444;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <header>🎬 CineBrasil Lite</header>
+
+    <div class="container">
+        
+        <h2>🏁 Animação</h2>
+        
+        <div class="grade-filmes">
+            <div class="card" onclick="playVideo(this)">
+                <div class="media-box">
+                    <img src="capa-dragon-ball.jpg" alt="Dragon Ball" class="capa-img">
+                    
+                    <iframe class="video-iframe" src="https://myvidplay.com/e/qyg7ydgnehyj" allowfullscreen></iframe>
+                </div>
+                <div class="titulo">Dragon Ball</div>
+                <button class="btn-assistir">ASSISTIR</button>
+            </div>
+
+            <div class="card">
+                <div class="media-box">
+                    <div style="padding-top: 130px; color: #333;">Link em breve</div>
+                </div>
+                <div class="titulo" style="color: #555;">Silent Hill</div>
+                <button class="btn-assistir" style="background: #222; cursor: not-allowed;">INDISPONÍVEL</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>CineBrasil Lite © 2026</footer>
+
+    <script>
+        function playVideo(card) {
+            const img = card.querySelector('.capa-img');
+            const video = card.querySelector('.video-iframe');
+            const botao = card.querySelector('.btn-assistir');
+            
+            // Esconde a capa e o botão, mostra o player
+            img.style.display = 'none';
+            botao.style.display = 'none';
+            video.style.display = 'block';
+            
+            // Dá um "refresh" no src para garantir o carregamento
+            video.src = video.src;
+        }
+    </script>
+
+</body>
+</html>
